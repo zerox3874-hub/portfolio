@@ -21,7 +21,18 @@
 For example, if the training email contain a lot of mails about subscription to some site, and the new inbox come with content about subscription, the model will put
 it into the spam list. Supervised Learning often have two main algorithm to help the model predict the outcome which are Linear Regression and Decision Tree </p>
     <h3>Linear Regression </h3>
-<p></p>
+<p> Linear Regression is used to predict a continuous numerical value by fitting a straight line to the labeled data, or basically, our good old y=mx+b in math, with a small exception: it can only be 
+used when there is only one input; if they have more than one, we will use ŷ = w₁x₁ + w₂x₂ +… + wₙxₙ + b, where each x is an input and w is the slope for each input. However, 
+there is a major limitation: Linear Regression, as its name implies, assumes that every relationship is a straight line, so it can't work with any other relationship unless it is a linear relationship.
+<br> To see how it works, we can have an example of Students' height (in cm) vs. weight (in kg). The first step the model does is to drop a random line as their starting point; we could 
+maybe have something like y=2x-20 as our starting point. Now, the next step is to measure the error of the line. Suppose we have a student who is 165 cm tall, and after plugging in the
+number, we have 310 kg. To find the error, we take the actual weight minus the predicted weight and square it to cancel out any negative. If that 165 cm student weighs 60 kg, the error we have is 
+62,500 kg. Huge number. But it will continue to calculate the error for every other point, and only after that will they average all those data points to see how bad they did. Let's say we have 10
+students and the average error is 63,724. Seeing how large this error is, the model will try to decrease the slope and y-intercept. They will do these steps over and over again until 
+the error they have is as close to 0 as possible. That is the basis of how Linear Regression works: have a random starting equation, measure the error, square that error, average out all errors 
+calculated, and try to find a new equation that brings the error closer to 0.
+  
+ </p>
    <h3> Decision Tree</h3>
     <p></p>
     <h2>Unsupervised Learning</h2>
