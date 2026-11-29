@@ -30,8 +30,25 @@ it into the spam list. Supervised Learning often have two main algorithm to help
     <p></p>
     <h2>Reinforment Learning</h2>
     <p>Reinforment Learning is when we train a model through trial and error using rewards or penalties based on its action. The goal when applying this type of 
-training onto the model is because we want it to learn what is the best sequence of actions. Often, the algorithm that Reinforment Learnign associate with is Q-Learning</p>
+training onto the model is because we want it to learn what is the best sequence of actions. Often, the algorithm that Reinforment Learning associate with is Q-Learning</p>
     <h3>Q-Learning</h3>
-    <p></p>
+    <p>Q-Learning, or Quality Learning, as discussed above, is a Reinforcement Learning algorithm that trains an AI model to choose the best actions through trial and error. It use this formula, new Q(s,a) = Q(s,a)
+  + α[R + γmaxQ(s',a') - Q(s,a)]. In this formula, s represents the current state, and a represents the action, so Q(s, a) is the Q-value of taking action in that state. Meanwhile s' and a' represents the the next state 
+and action so Q(s',a') means the highest estimated Q-value from the next state. α is the learning rate of the model (ranging from 0-1), γ is the discount rate (ranging from 0-1), and R is the immediate reward that the model gets after
+a certain action. To see how Q-learning works, consider the simple example below.<br> <img src="https://assets.insightmediagroup.io/media/wp-content/uploads/2019/05/1S3oszDubmqzfuu2vRnn3yw.png" alt = "3x4 Gridworld 
+with a black square in the middle and two ends"> <br> Before anything, we must define the state, legal actions, learning and discount rate, and what reward. For this example, the state is 11 movable squares with one wall at 
+row 2, col 2, and two ends, with the top end being +1 and the bottom being -1. All the legal action the model can do is left, right, up, and down. For 
+learning and discount rate, we can have them be 0.1 and 0.9. The only reward that the model can get is through reaching either end; otherwise, every other white square is 0, though we can punish the model by having -0.04
+every time it bumps into the wall. Another value comes with Q-Learning during training, which is epsilon, or ε, which determines how much the model can wander, and the value also ranges from 0-1, with a lower value 
+will cause the randomness in where the model moves to decrease. We could set ε to be 0.1 so the model can have some randomness in its exploration to find the actual best route instead of strictly following one route.<br>
+Now, for its first couple of runs, the model is "blind"; it doesn't exactly know where it should go and just randomly goes around the Gridworld until it stumbles into an end. Let's say for its first run, it moves like this: Right-Right
+-Right-Up and landed on -1 end. Since other squares are 0, the result of the formula will be 0 anyway; we can apply the formula only for this end, which would look like this: (0) + 0.1[-1+0.9(0)-(0)] = -0.1. For the next run, the model 
+goes this pattern, Right-Right-Up-Up-Right; the formula would look the same except we would switch -1 for R to +1 because it landed on the +1 end, so our Q-value now is +0.1 instead. However, in the next run, suppose it goes Up-Up-Right-Right
+-Right and lands on the +1 end. During the second Right,  maxQ(s', a') is no longer 0. The model knows that after this is the +1 end, so Q(s', a'), being the best estimate of the Q-value for the next state, which is what we have for the last run,
+which is +0.1. Therefore, we will have (0) + 0.1[-1+0.9(0.1)-(0)] = 0.009. That 0.009 is saved for that specific state-action pair, so in future runs it becomes Q(s, a) when taking that same move again, and max Q(s', a') for any square stepping into it.  
+With this in mind about the current, we know that the current value for the +1 end is now 0.1, so we will just plug it into the formula: (0.1) + 0.1[1+0.9(0)-(0.1)] = 0.19. Now, if it bumps into the black wall, 
+we can apply the formula that we've been using for every square; instead of +1 or -1 for R, it will be -0.04, and it would look like this: (0) + 0.1[-0.04+0.9(0)-(0)] = -0.004. So after several runs, like 100 runs, the model will generally
+pick a route that leads it to the +1 end, though sometimes it will also go the other route to the -1 end too because we set ε to be 0.1. That is the basis of how Q-Learning works: we let the model explore for enough runs, which depend entirely on what 
+the state of its training model looks like; it will generally pick out that one route that it determines as the best to follow, and after the training ends, the model will lock on that one route. </p>
     </nav>
 </html>
