@@ -47,9 +47,19 @@ best question to be "Is the sender known to be on the spam list," but in the "No
 decrease how much the split is.
       </p>
     <h2>Unsupervised Learning</h2>
-    <p>The signature algorithm that often used in Unsupervised Learning is K-Means</p>
+    <p> Unlike Supervised Learning, which were provided an answer key in its training data, Unsupervised Learning is the opposite. It have to explore the data by itself. The essential use of it is to group data that share majority of similarity.
+      The signature algorithm that often used in Unsupervised Learning is K-Means</p>
     <h3> K-Means</h3>
-    <p></p>
+    <p>K-Means is the algorithm that ultilized by Unsupervised Learning to sorts unlabeled data into a certain of distinct groups, or cluster, based on the similarity of data points. The number of clusters the model will have will be assigned by the programmer, 
+and this will be called K. The model's first step is to choose a random point as its centroid, or the center. The group will rearrange themselves to their closest centroid using the Euclidean formula (the square root of (x₂-x₁)² + (y₂-y₁)²). Sometimes they also
+use the Manhattan formula (|x₂-x₁|+|y₂-y₁|), though this is only when the data points have extreme outliers. The next step after the points rearrange themselves is to find a new centroid and repeat this step until the points settle on one cluster, and this step is called convergence.
+<br> We could have a simple example to see how this works. Suppose we want to see how many movies people watched a week based on their age. For K, we could have them be 3. <br> <img src="blob:https://chatgpt.com/8b2ee6f9-a101-4d0c-a869-d748db3374ca" alt = 
+a scatterplot with y being movies watched weekly and x being age group"> <br> From this scatterplot here, we can pick out our centroid, it can be any point though it will often be points that is already plotted. So we can choose (19,5), (48,3), and (68,2) as our 3 centroids. From here, 
+we can compare the distance between every point and those three centroids. Let's pick (15,8) as our first point to check and plug the numbers into the Euclidean formula. After computing, we have the distance from (15,8) to (19,5) is 5 units, to (48,3) is 33.38 units, and to (68,2) is 53.34 units. 
+This means (15,8) will be placed in the first centroid as it is the closest. We then repeat this step for all the remaining points until every point belongs to a cluster. After the first run, we have centroid 1 with points: (15,8), (19,5), (12,4), and (16,7); centroid 2 has: (54,2), (48,3), (35,4);
+Centroid 3: (68,2), (67,3), and (70,1). The next step after this is to find the new centroid, which is basically to find the average of the x and y of each cluster. So for cluster 1, we have (19+12+15+16)/4, which comes out to be 15.5, and for the y (5+4+8+7)/4 = 6. So our new centroid for this cluster is (15.5,6).
+Now we would find the new centroid for the other group, in which cluster 2 is (45.67,3) and cluster 3 is (68.33,2). The cluster for this new centroid still stays the same. After this, it's simply repeat what we just did: compare the distance to the new centroid, then find the new centroid until converged. 
+For this example, after the new cluster we just found, there is nothing change anymore which mean it reaches the end, we reached converged. </p>
     <h2>Reinforment Learning</h2>
     <p>Reinforment Learning is when we train a model through trial and error using rewards or penalties based on its action. The goal when applying this type of 
 training onto the model is because we want it to learn what is the best sequence of actions. Often, the algorithm that Reinforment Learning associate with is Q-Learning</p>
