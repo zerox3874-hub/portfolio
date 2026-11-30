@@ -31,10 +31,21 @@ number, we have 310 kg. To find the error, we take the actual weight minus the p
 students and the average error is 63,724. Seeing how large this error is, the model will try to decrease the slope and y-intercept. They will do these steps over and over again until 
 the error they have is as close to 0 as possible. That is the basis of how Linear Regression works: have a random starting equation, measure the error, square that error, average out all errors 
 calculated, and try to find a new equation that brings the error closer to 0.
-  
  </p>
    <h3> Decision Tree</h3>
-    <p></p>
+    < p> A decision tree is often used for classification, or in simpler terms, it's a yes/no algorithm. The way it works is that the programmer will give it the input feature, and the model will make every single
+  possible question related to the data you give it. The question can be either categorical or numerical, though it's often categorical. After testing all the questions, it would see which is the best one and 
+  use that to continue further on if needed. There are some components that come along with it, which are the root node (the main question that is being asked), decision node (which is the follow
+  up question), and leaf node (the final node or the node that can no longer have a follow-up question). To see how this works, let's have an example. 
+<br> Let's say we have 30 students in our class and we want it to predict whether they passed the test (score>70) or not based on these two inputs: sleep and study hours. The model might ask questions like "Are study hours > 6?" "Are study hours > 8?" 
+"Are sleep hours> 7?" "Are sleep hours> 5," etc. The next step it would do is to test out those questions to see how "mixed up" the answer is. So suppose it chooses "Is sleep hours > 5" to test first. The model
+will look at the data and begin the split. Based on the data, it put 15 students in the "Yes" node and the remaining 15 in the "No" node. Because we already provided the model with the answer key, which also contains which students passed and which did not, the model 
+will use it to check its answer. After checking, it sees that 12 students in the "No" node passed the test and 3 students in the "Yes" node passed the test. Based on this, it can mark the "Is sleep hours > 5" question as the "divided" one, the bad one, and avoid using it, 
+then move on to the next question. The next question it might ask is "Is study hours> 8," and it sees that there are 24 students in the "Yes" node and 6 in the "No" node, which matches what the dataset in the answer it was provided. So in the future, when being given test score
+and study hour features again, it will most certainly use this question to group the data point being given. However, in most cases, the question it asks won't often have 100% accuracy. For example, if being asked to classify whether an email is a spam email and it chooses the 
+best question to be "Is the sender known to be on the spam list," but in the "No" node, there are still some emails that are spam. To solve that, it might ask some follow-up questions like "Does the email consist of spammy content?" This question might 
+decrease how much the split is.
+      </p>
     <h2>Unsupervised Learning</h2>
     <p>The signature algorithm that often used in Unsupervised Learning is K-Means</p>
     <h3> K-Means</h3>
