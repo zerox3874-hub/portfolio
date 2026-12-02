@@ -12,6 +12,35 @@
      <a href="outcome5.html">Generative AI and Large Language Models</a>
   <a href="credits.html">Credits</a>
     <p>Generative AI is a type of AI that creates a new content such as text, images, vieo, audio, code, etc, based on the prompt you give it. The most obvious example when talking
-  about GenAI is AI chatbots: ChatGPT, Google Gemini, or MicrosoftCopilot, you name it. But there is also a model that is being ultilized by chatbots</p>
+  about GenAI is AI chatbots: ChatGPT, Google Gemini, or MicrosoftCopilot, you name it. But behind the scneces, these chatbots ultilize a core model to understand you and generate responses, LLM.</p>
+    <h3>LLM</h3>
+    <p>Large Language Model, or LLM, is a AI model that massive amounts of training data to understand and generate human-like language. There is two types of LLM: Multimodal and Text-based. Text-
+based LLM can only be train, process, and produce output that are texts. Multimodal does more. They can trained on images, videos, audios, texts, etc allowing them to understand and generate multiple formats
+rather than just words. The way way that LLM works is through using this things called "tokens."</p>
+    <h3>Tokens</h3>
+    <p> When you enter a prompt, there is a built-in algorithm that reads that prompt, breaks them into tokens, and gives each token an "ID". This is called "Tokenizer." With tokenizer breaking those down into readable intergers
+LLM will use its training data to make a respone in form of intergers and tokenizer comes in again to translate them back into words for the you. Let's think of it this way, LLM is the chef, 
+tokenizer is the prep-cook, and you are the customer. You pick the famous Ratatouille dish on the menu. The tokenizer will then takes out all the neccesary ingredients, slices them up, and identify them so the chef 
+knows what those ingredients are. Using all its experience and recipes, LLM will cook and put everything together based on your preference. The tokenizer will then that plate out to you to enjoy. That is the basic of how GenAI produce
+a response for you. <br>
+But if you want a more detail explanation, here how it works. A token sometime is a whole word, such as "cat," "dog," "bird," but sometime also part of it, such as "unbelievable," "setting," "token." To know where to split, they break
+the word down into letters and pair each letters up with its adjacent buddy and see which appear the most in its training. Let's say "cat," they break it down into 'c', 'a', and 't'. They then give each of these letter an "ID" using ASCII numbers. 
+So for 'c' they would be "99" in ASCII dictionary, 'a' be "97," and 't' be "116." They then pair them up into 'ca' and 'at'. After merging the pair, they will compare them to see which pair appear more common in the training data. 
+which pair appear the most in training data and see that 'ca' appear less often than 'at' so now we have 'c' and 'at'. At this point, will give these pair a new ID which is a much more complicated step and also, the ID number will be beyond the
+number bank of ASCII. When this happen, every LLM will have their own ID for the pair. Back to the point, the algorithm will not stop when it found the winner pair, it will continue merging until there is no pair left. They then merge 'ca' and 't' 
+into one and once it is one whole word, they stop checking how common it is. Then now they give this token a new ID and only with this ID that LLM can understand your prompt to generate a response. That is how one token word works but with multiple tokens, 
+it is a little different. Let's say "adventure," tokenizer will still do the same step throughout but the pairing will be a little different. Instead of merge 'ad', 'vent', and 'ure' together, they will only merge 'advent' because the whole word is just so rare
+in its dictionary that they completely filled up the tokens limit of the LLM. During merging, tokenizer won't just compare the word they working with but with every single word in dictionary and those will takes up a token if they won. Analogically speaking, a LLM
+is like a stadium, and let's say it only had 50,000 seats representing the token. When comparing the whole word 'adventure' to others, word that are more common like 'cat', 'dog' will take up one seat and soon, 50,000 seats are taken so tokenizer would let them split up
+keeping 'advent' as one "whole" word and 'ure' as another, hence it's two tokens being used. 
+    
+</p>
+    <h3> Non Deterministic</h3>
+    <h2>Limitation</h2>
+    <h3>Hallucination</h3>
+    <p> Hallucination is when an AI produce an answer that could be completely made-up or incorrect but it looks so convince that we think it is the correct answer. For example, it can says that shark exist after trees. Without any knowledge with 
+paleonthology, we might assume that it is correct because trees are old and we more commonly know Megalodon as the first shark.</p>
+    <h3>Context Window</h3>
+    <p></p>
   </nav>
 </html>
