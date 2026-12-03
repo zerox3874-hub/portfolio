@@ -29,10 +29,9 @@ So for 'c' they would be "99" in ASCII dictionary, 'a' be "97," and 't' be "116.
 which pair appear the most in training data and see that 'ca' appear less often than 'at' so now we have 'c' and 'at'. At this point, will give these pair a new ID which is a much more complicated step and also, the ID number will be beyond the
 number bank of ASCII. When this happen, every LLM will have their own ID for the pair. Back to the point, the algorithm will not stop when it found the winner pair, it will continue merging until there is no pair left. They then merge 'ca' and 't' 
 into one and once it is one whole word, they stop checking how common it is. Then now they give this token a new ID and only with this ID that LLM can understand your prompt to generate a response. <br>
-      That is how one token word works but with multiple tokens, it is a little different. Let's say "adventure," tokenizer will still do the same step throughout but the pairing will be a little different. Instead of merge 'ad', 'vent', and 'ure' together, they will only merge 'advent' because the whole word is just so rare
-in its dictionary that they completely filled up the tokens limit of the LLM. During merging, tokenizer won't just compare the word they working with but with every single word in dictionary and those will takes up a token if they won. Analogically speaking, a LLM
-is like a stadium, and let's say it only had 50,000 seats representing the token. When comparing the whole word 'adventure' to others, word that are more common like 'cat', 'dog' will take up one seat and soon, 50,000 seats are taken so tokenizer would let them split up
-keeping 'advent' as one "whole" word and 'ure' as another, hence it's two tokens being used. 
+That is how one token word works but with multiple tokens, it is a little different. Let's say "adventure," tokenizer will still do the same step throughout but the pairing will be a little different. Because the word adventure appearance is so rare in its data that they 
+completely filled up the tokens limit of the LLM. Analogically speaking, a LLM is like a stadium, and let's say it only had 50,000 seats representing the token. When comparing the whole word 'adventure' to others, word that are more common like 'cat', 'dog' will take up 
+one seat and soon, 50,000 seats are taken so tokenizer would let them split up, keeping 'advent' as one "whole" word and 'ure' as another, hence it's two tokens being used. 
     
 </p>
     <h3> Non Deterministic</h3>
