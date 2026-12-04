@@ -32,9 +32,10 @@ into one and once it is one whole word, they stop checking how common it is. The
 That is how one token word works but with multiple tokens, it is a little different. Let's say "adventure," tokenizer will still do the same step throughout but the pairing will be a little different. Because the word adventure appearance is so rare in its data that they 
 completely filled up the tokens limit of the LLM. Analogically speaking, a LLM is like a stadium, and let's say it only had 50,000 seats representing the token. When comparing the whole word 'adventure' to others, word that are more common like 'cat', 'dog' will take up 
 one seat and soon, 50,000 seats are taken so tokenizer would let them split up, keeping 'advent' as one "whole" word and 'ure' as another, hence it's two tokens being used. 
-    
 </p>
     <h3> Non Deterministic</h3>
+    <p>This idea in GenAI is basically, whenever you enter the same prompt into multiple, the response that AI gave you will not be the same. Think of it as a kid building a LEGO house. They are very creative with it. We can give them a blueprint of a basic rectangle house with triangle roof and 
+two windows and a door, basic. But the kid will not be basic. They can have the the house a bit bigger, a bit longer, a bit taller, or different color. AI response is like that. The response it gave you might be entirely different or slightly different in wording but it definitely never the same.</p>
     <h2>Limitation</h2>
     <h3>Hallucination</h3>
     <p> Hallucination is when an AI produce an answer that could be completely made-up or incorrect but it looks so convince that we think it is the correct answer. For example, it can says that shark exist after trees. Without any knowledge with 
